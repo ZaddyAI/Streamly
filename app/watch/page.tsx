@@ -37,6 +37,33 @@ interface ServerConfig {
 }
 
 const SERVERS: ServerConfig[] = [
+    // new link = https://play.xpass.top/
+    //     Movie
+    // https://play.xpass.top/e/movie/{tmdb_id}
+
+    // TV
+    // https://play.xpass.top/e/tv/{tmdb_id}/{season}/{episode}
+    //          https://vidrock.net/movie/{tmdb_id}
+    // Copy
+    // https://vidrock.net/movie/{imdb_id}
+    // Copy
+    // Example iframe:
+    // <iframe src="https://vidrock.net/movie/tt4154796" allowfullscreen></iframe>
+    // Copy
+    // TV Shows Embed URL
+    // https://vidrock.net/tv/{tmdb_id}/{season_number}/{episode_number}
+    // Copy
+    // https://vidrock.net/tv/{imdb_id}/{season_number}/{episode_number}
+    // https://vidnest.fun/movie/324857?servericon=hide&topcaption=false&timeslider=0
+    // https://vidnest.fun/tv/94997/1/1?prevepisode=hide&nextepisode=hide&bottomsettings=off
+    // https://primesrc.me/embed/movie?imdb=tt0848228
+
+    // https://primesrc.me/embed/movie?tmdb=123
+
+    // https://primesrc.me/embed/movie?imdb=tt0848228&fallback=false&serverOrder=PrimeVid,Voe,Dood
+    // https://primesrc.me/api/v1/list_servers?type=movie&imdb=tt0848228
+
+    // https://primesrc.me/api/v1/list_servers?type=tv&tmdb=32726&season=1&episode=1
     {
         id: 1,
         name: "VidFast Pro",
@@ -64,18 +91,6 @@ const SERVERS: ServerConfig[] = [
     },
     {
         id: 5,
-        name: "VidSrc XYZ",
-        getURL: (type: string, id: string, season?: string, episode?: string) =>
-            `https://vidsrc.xyz/embed/${type === "tv" ? "tv" : "movie"}/${id}${season && episode ? `/${season}-${episode}` : ""}`,
-    },
-    {
-        id: 6,
-        name: "VidSrc CC",
-        getURL: (type: string, id: string, season?: string, episode?: string) =>
-            `https://vidsrc.cc/v2/embed/${type === "tv" ? "tv" : "movie"}/${id}${season && episode ? `?s=${season}&e=${episode}` : ""}`,
-    },
-    {
-        id: 7,
         name: "VidLink Pro",
         getURL: (type: string, id: string, season?: string, episode?: string) => {
             if (type === "tv" && season && episode) {
@@ -85,30 +100,50 @@ const SERVERS: ServerConfig[] = [
         },
     },
     {
-        id: 8,
-        name: "VidSrc Me",
-        getURL: (type: string, id: string, season?: string, episode?: string) =>
-            `https://vidsrc.me/embed/${type === "tv" ? "tv" : "movie"}/${id}${season && episode ? `/${season}/${episode}` : ""}`,
-    },
-    {
-        id: 9,
-        name: "VidSrc Pro",
-        getURL: (type: string, id: string, season?: string, episode?: string) =>
-            `https://vidsrc.pro/embed/${type === "tv" ? "tv" : "movie"}/${id}${season && episode ? `/${season}/${episode}` : ""}`,
-    },
-    {
-        id: 10,
+        id: 6,
         name: "Smashy Stream",
         getURL: (type: string, id: string, season?: string, episode?: string) =>
             `https://player.smashy.stream/${type === "tv" ? "tv" : "movie"}/${id}${season && episode ? `?s=${season}&e=${episode}` : ""}`,
     },
     {
-        id: 11,
+        id: 7,
         name: "VidCore",
         getURL: (type: string, id: string, season?: string, episode?: string) =>
             type === "tv" && season && episode
                 ? `https://vidcore.org/embed/tv/${id}/${season}/${episode}?theme=9165FF`
                 : `https://vidcore.org/embed/movie/${id}?theme=9165FF`,
+    },
+    {
+        id: 8,
+        name: "XPass",
+        getURL: (type: string, id: string, season?: string, episode?: string) =>
+            type === "tv" && season && episode
+                ? `https://play.xpass.top/e/tv/${id}/${season}/${episode}`
+                : `https://play.xpass.top/e/movie/${id}`,
+    },
+    {
+        id: 9,
+        name: "VidRock",
+        getURL: (type: string, id: string, season?: string, episode?: string) =>
+            type === "tv" && season && episode
+                ? `https://vidrock.net/tv/${id}/${season}/${episode}`
+                : `https://vidrock.net/movie/${id}`,
+    },
+    {
+        id: 10,
+        name: "VidNest",
+        getURL: (type: string, id: string, season?: string, episode?: string) =>
+            type === "tv" && season && episode
+                ? `https://vidnest.fun/tv/${id}/${season}/${episode}`
+                : `https://vidnest.fun/movie/${id}`,
+    },
+    {
+        id: 11,
+        name: "PrimeSrc",
+        getURL: (type: string, id: string, season?: string, episode?: string) =>
+            type === "tv" && season && episode
+                ? `https://primesrc.me/embed/tv?tmdb=${id}&season=${season}&episode=${episode}`
+                : `https://primesrc.me/embed/movie?tmdb=${id}`,
     },
 ]
 
