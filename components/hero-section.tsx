@@ -2,19 +2,10 @@
 
 import Link from "next/link"
 import { SafeImage } from "@/components/safe-image"
-import {
-    PlayIcon,
-    Info,
-    Star,
-    Crown,
-    Plus,
-    Check,
-    ChevronLeft,
-    ChevronRight,
-} from "@/components/icons"
+import { PlayIcon, Info, Crown, Plus, Check } from "@/components/icons"
 import { getBackdropUrl } from "@/lib/tmdb"
 import type { Movie } from "@/lib/tmdb"
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useWatchlist } from "@/hooks/use-watchlist"
 
 interface HeroSectionProps {
@@ -43,6 +34,15 @@ export function HeroSection({ movies }: HeroSectionProps) {
         return () => clearInterval(interval)
     }, [isHovered, movies.length, nextSlide])
 
+    // Keep the active thumbnail visible inside the filmstrip
+    const stripRef = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+        const strip = stripRef.current
+        if (!strip) return
+        const active = strip.querySelector<HTMLElement>('[data-active="true"]')
+        active?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" })
+    }, [currentIndex])
+
     if (!movie) return null
 
     const year = movie.release_date ? new Date(movie.release_date).getFullYear() : null
@@ -62,12 +62,12 @@ export function HeroSection({ movies }: HeroSectionProps) {
 
     return (
         <section
-            className="relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[420px] md:min-h-[460px] xl:min-h-[500px] flex items-center border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.85)] group select-none"
+            className="relative min-h-[520px] sm:min-h-[560px] xl:min-h-[620px] flex items-end overflow-hidden -mx-6 md:-mx-10 lg:-mx-12 -mt-24 sm:-mt-28 group select-none"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             aria-label="Featured Spotlight"
         >
-            {/* Cinematic Backdrop Image with Directional Gradients */}
+            {/* Cinematic Backdrop Image */}
             <div className="absolute inset-0 z-0">
                 <SafeImage
                     key={movie.id}
@@ -80,127 +80,121 @@ export function HeroSection({ movies }: HeroSectionProps) {
                     sizes="(max-width: 1440px) 100vw, 1440px"
                 />
 
-                {/* Multiple Directional Gradients (theme.md Section 3.C) */}
-                {/* Left heavy black gradient for pristine typography readability */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#05070D] via-[#05070D]/85 sm:via-[#05070D]/75 md:w-3/4 to-transparent" />
-                {/* Bottom gradient fade into page background */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] via-[#05070D]/30 to-transparent" />
-                {/* Subtle top shade */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
+                {/* Vice City midnight-violet + sunset vignette (template gradients) */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#100E1A] via-[#100E1A]/55 to-[#100E1A]/30" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#100E1A]/95 via-[#100E1A]/50 to-transparent" />
+                {/* Top fade so the banner melts into the page background under the floating header */}
+                <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#100E1A] via-[#100E1A]/45 to-transparent" />
             </div>
 
-            {/* Content Details (Left Aligned with Generous Padding) */}
-            <div className="relative z-10 p-6 sm:p-10 lg:p-12 w-full max-w-3xl space-y-4 md:space-y-5">
-                {/* Badge & Metadata Pill Row */}
-                <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#9165FF]/20 border border-[#9165FF]/40 text-[#B69AFF] backdrop-blur-md shadow-[0_0_12px_rgba(145,101,255,0.25)]">
-                        <Crown className="w-3.5 h-3.5 text-[#B69AFF]" />
-                        <span>STREAMLY ORIGINAL</span>
-                    </span>
-
-                    {year && (
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/[0.08] backdrop-blur-md text-[#F7F7FC] border border-white/[0.08]">
-                            {year}
+            {/* Content: bottom-left block + filmstrip selector bottom-right */}
+            <div className="relative z-10 w-full px-6 md:px-10 lg:px-12 pt-28 pb-10 flex flex-col xl:flex-row xl:items-end justify-between gap-8">
+                <div className="max-w-xl 2xl:max-w-2xl flex flex-col gap-3.5">
+                    {/* Gradient badge + mono meta row */}
+                    <div className="flex items-center gap-3 flex-wrap">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gradient-rose badge-mono text-[#100E1A] shadow-[0_0_20px_rgba(255,77,141,0.4)]">
+                            <Crown className="w-3 h-3" />
+                            Now Available
                         </span>
-                    )}
-
-                    {movie.vote_average > 0 && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/[0.08] backdrop-blur-md text-amber-400 border border-white/[0.08]">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                            {movie.vote_average.toFixed(1)}
+                        <span className="badge-mono text-[#FFB088]">
+                            {year ?? "—"} · {movie.vote_average > 0 ? `★ ${movie.vote_average.toFixed(1)}` : "UNRATED"} · 4K ULTRA HD
                         </span>
-                    )}
+                    </div>
 
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider bg-white/[0.08] text-white/90 border border-white/[0.1] backdrop-blur-md">
-                        4K ULTRA HD
-                    </span>
-                </div>
+                    {/* Display uppercase title */}
+                    <h1 className="display-title text-5xl sm:text-6xl xl:text-7xl text-[#FAF8FF] tracking-tight leading-[0.95] text-balance drop-shadow-md">
+                        {movie.title}
+                    </h1>
 
-                {/* Hero Title */}
-                <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold text-[#F7F7FC] tracking-tight leading-[1.08] text-balance drop-shadow-md">
-                    {movie.title}
-                </h1>
+                    <p className="text-sm md:text-base text-[#A8A2C0] leading-relaxed max-w-lg 2xl:max-w-xl line-clamp-3 drop-shadow">
+                        {movie.overview}
+                    </p>
 
-                {/* Synopsis */}
-                <p className="text-sm sm:text-base text-[#929BB0] font-normal line-clamp-2 md:line-clamp-3 leading-relaxed max-w-2xl drop-shadow">
-                    {movie.overview}
-                </p>
+                    {/* Actions */}
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <Link
+                            href={`/watch?id=${movie.id}`}
+                            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FAF8FF] text-[#100E1A] font-bold text-sm hover:bg-[#FFB088] transition-colors shadow-2xl"
+                        >
+                            <PlayIcon className="w-4 h-4 fill-current" />
+                            <span>Watch Now</span>
+                        </Link>
 
-                {/* Primary Action Buttons */}
-                <div className="flex items-center gap-3 pt-2">
-                    {/* Watch Now Button */}
-                    <Link
-                        href={`/watch?id=${movie.id}`}
-                        className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#9165FF] to-[#7B46F6] hover:from-[#A27BFF] hover:to-[#8E5AFF] text-white font-semibold text-sm shadow-[0_0_24px_rgba(145,101,255,0.4)] hover:shadow-[0_0_32px_rgba(145,101,255,0.6)] transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
-                    >
-                        <PlayIcon className="w-4 h-4 fill-current" />
-                        <span>Watch Now</span>
-                    </Link>
-
-                    {/* Interactive My List Button */}
-                    <button
-                        type="button"
-                        onClick={handleToggleList}
-                        className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-[#F7F7FC] border border-white/[0.12] backdrop-blur-md transition-all duration-200 text-sm font-medium"
-                    >
-                        {inList ? (
-                            <>
-                                <Check className="w-4 h-4 text-[#B69AFF]" />
-                                <span>In My List</span>
-                            </>
-                        ) : (
-                            <>
-                                <Plus className="w-4 h-4" />
-                                <span>My List</span>
-                            </>
-                        )}
-                    </button>
-
-                    {/* Movie Info Link */}
-                    <Link
-                        href={`/movie?id=${movie.id}`}
-                        aria-label="View movie details"
-                        className="p-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-[#F7F7FC] border border-white/[0.12] backdrop-blur-md transition-all duration-200"
-                    >
-                        <Info className="w-4 h-4" />
-                    </Link>
-                </div>
-            </div>
-
-            {/* Bottom Carousel Controls: Left indicators & Right circular prev/next */}
-            <div className="absolute bottom-5 inset-x-6 sm:inset-x-10 lg:inset-x-12 z-20 flex items-center justify-between pointer-events-none">
-                {/* Pagination Indicators (Bottom Left) */}
-                <div className="pointer-events-auto flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/[0.08]">
-                    {movies.map((_, index) => (
                         <button
-                            key={index}
                             type="button"
-                            onClick={() => setCurrentIndex(index)}
-                            aria-label={`Go to slide ${index + 1}`}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${index === currentIndex ? "w-6 bg-[#9165FF] shadow-[0_0_8px_#9165FF]" : "w-1.5 bg-white/30 hover:bg-white/60"
-                                }`}
-                        />
-                    ))}
+                            onClick={handleToggleList}
+                            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full frosted-pill border-[#FF4D8D]/40 text-[#FAF8FF] font-semibold text-sm hover:bg-[#FF4D8D]/20 transition-colors"
+                        >
+                            {inList ? (
+                                <>
+                                    <Check className="w-4 h-4 text-[#FFB088]" />
+                                    <span>In My List</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Plus className="w-4 h-4" />
+                                    <span>My List</span>
+                                </>
+                            )}
+                        </button>
+
+                        <Link
+                            href={`/movie?id=${movie.id}`}
+                            aria-label="View movie details"
+                            className="p-3.5 rounded-full frosted-pill text-[#FAF8FF] hover:bg-white/[0.12] transition-colors"
+                        >
+                            <Info className="w-4 h-4" />
+                        </Link>
+                    </div>
                 </div>
 
-                {/* Circular Prev/Next Controls (Bottom Right) */}
-                <div className="pointer-events-auto flex items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={prevSlide}
-                        aria-label="Previous slide"
-                        className="w-9 h-9 rounded-full bg-black/40 hover:bg-[#9165FF] text-white backdrop-blur-md border border-white/[0.1] hover:border-[#9165FF] transition-all flex items-center justify-center shadow-lg hover:shadow-[0_0_15px_rgba(145,101,255,0.5)]"
-                    >
-                        <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                        type="button"
-                        onClick={nextSlide}
-                        aria-label="Next slide"
-                        className="w-9 h-9 rounded-full bg-black/40 hover:bg-[#9165FF] text-white backdrop-blur-md border border-white/[0.1] hover:border-[#9165FF] transition-all flex items-center justify-center shadow-lg hover:shadow-[0_0_15px_rgba(145,101,255,0.5)]"
-                    >
-                        <ChevronRight className="w-4 h-4" />
-                    </button>
+                {/* Filmstrip Carousel Selector */}
+                <div className="w-full xl:w-auto flex flex-col gap-2.5 xl:shrink-0">
+                    <span className="badge-mono text-[#FFB088]">Featured Trailers &amp; Premieres</span>
+                    <div ref={stripRef} className="flex items-center gap-2.5 p-2 rounded-2xl frosted-pill overflow-x-auto scrollbar-hide">
+                        {movies.map((slide, index) => (
+                            <button
+                                key={slide.id}
+                                type="button"
+                                onClick={() => setCurrentIndex(index)}
+                                aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+                                data-active={index === currentIndex}
+                                className={`relative w-24 h-14 sm:w-28 sm:h-16 2xl:w-32 2xl:h-[74px] rounded-xl overflow-hidden shrink-0 transition-all ${index === currentIndex
+                                        ? "ring-2 ring-[#FF4D8D] shadow-[0_0_14px_rgba(255,77,141,0.5)]"
+                                        : "opacity-55 hover:opacity-100"
+                                    }`}
+                            >
+                                <SafeImage
+                                    src={slide.backdrop_path ? getBackdropUrl(slide.backdrop_path, "w300") : "/placeholder-landscape.svg"}
+                                    fallbackSrc="/placeholder-landscape.svg"
+                                    alt={slide.title}
+                                    fill
+                                    className="object-cover"
+                                    sizes="96px"
+                                />
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* Prev / Next */}
+                    <div className="flex items-center gap-2 self-end">
+                        <button
+                            type="button"
+                            onClick={prevSlide}
+                            aria-label="Previous slide"
+                            className="w-9 h-9 rounded-full frosted-pill text-white hover:bg-[#FF4D8D] hover:border-[#FF4D8D] transition-all flex items-center justify-center"
+                        >
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={nextSlide}
+                            aria-label="Next slide"
+                            className="w-9 h-9 rounded-full frosted-pill text-white hover:bg-[#FF4D8D] hover:border-[#FF4D8D] transition-all flex items-center justify-center"
+                        >
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>

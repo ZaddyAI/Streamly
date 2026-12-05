@@ -30,6 +30,15 @@ export interface MovieDetails extends Movie {
     name: string;
     logo_path: string | null;
   }[];
+  credits?: {
+    cast: {
+      id: number;
+      name: string;
+      character: string;
+      profile_path: string | null;
+    }[];
+    crew: { id: number; name: string; job: string }[];
+  };
 }
 
 export interface TVShow {
@@ -52,6 +61,15 @@ export interface TVShowDetails extends TVShow {
   tagline: string;
   seasons: Season[];
   episode_run_time: number[];
+  credits?: {
+    cast: {
+      id: number;
+      name: string;
+      character: string;
+      profile_path: string | null;
+    }[];
+    crew: { id: number; name: string; job: string }[];
+  };
 }
 
 export interface Season {
@@ -153,15 +171,23 @@ export async function getUpcomingMovies(): Promise<Movie[]> {
   return data.results;
 }
 
-// Fetch movie details
+// Fetch movie details (with credits for Cast & Crew)
 export async function getMovieDetails(id: number): Promise<MovieDetails> {
-  return tmdbFetch<MovieDetails>(`/movie/${id}`);
+  return tmdbFetch<MovieDetails>(`/movie/${id}?append_to_response=credits`);
 }
 
 // Fetch movies by genre
 export async function getMoviesByGenre(genreId: number): Promise<Movie[]> {
   const data = await tmdbFetch<{ results: Movie[] }>(
     `/discover/movie?with_genres=${genreId}`
+  );
+  return data.results;
+}
+
+// Fetch TV shows by genre
+export async function getTVShowsByGenre(genreId: number): Promise<TVShow[]> {
+  const data = await tmdbFetch<{ results: TVShow[] }>(
+    `/discover/tv?with_genres=${genreId}`
   );
   return data.results;
 }
@@ -206,7 +232,7 @@ export async function getTopRatedTVShows(): Promise<TVShow[]> {
 }
 
 export async function getTVShowDetails(id: number): Promise<TVShowDetails> {
-  return tmdbFetch<TVShowDetails>(`/tv/${id}`);
+  return tmdbFetch<TVShowDetails>(`/tv/${id}?append_to_response=credits`);
 }
 
 export async function getSeasonDetails(

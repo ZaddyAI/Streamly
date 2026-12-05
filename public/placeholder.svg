@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="100%" height="100%">
   <defs>
-    <!-- Midnight background gradient -->
+    <!-- Midnight violet-indigo background gradient -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090D18" />
-      <stop offset="50%" stop-color="#101522" />
-      <stop offset="100%" stop-color="#05070D" />
+      <stop offset="0%" stop-color="#191528" />
+      <stop offset="50%" stop-color="#100E1A" />
+      <stop offset="100%" stop-color="#151221" />
     </linearGradient>
 
-    <!-- Subtle violet ambient glow -->
+    <!-- Neon rose ambient glow -->
     <radialGradient id="glow" cx="50%" cy="45%" r="45%">
-      <stop offset="0%" stop-color="#9165FF" stop-opacity="0.28" />
-      <stop offset="60%" stop-color="#9165FF" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="#9165FF" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FF4D8D" stop-opacity="0.26" />
+      <stop offset="60%" stop-color="#FF4D8D" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#FF4D8D" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Streamly brand tile gradient -->
+    <!-- Rose -> sunset peach brand tile gradient -->
     <linearGradient id="brandTile" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7B46F6" />
-      <stop offset="50%" stop-color="#9165FF" />
-      <stop offset="100%" stop-color="#B69AFF" />
+      <stop offset="0%" stop-color="#FF4D8D" />
+      <stop offset="55%" stop-color="#FF7FB0" />
+      <stop offset="100%" stop-color="#FFB088" />
     </linearGradient>
 
     <!-- Play icon drop shadow filter -->
     <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#9165FF" flood-opacity="0.45" />
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#FF4D8D" flood-opacity="0.45" />
     </filter>
   </defs>
 
@@ -44,21 +44,21 @@
     <rect x="-70" y="-70" width="140" height="140" rx="34" fill="url(#brandTile)" filter="url(#tileShadow)" />
     <!-- Inner stroke -->
     <rect x="-69" y="-69" width="138" height="138" rx="33" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
-    
+
     <!-- White Play Triangle Glyph -->
     <path d="M-15 -32 L36 0 L-15 32 Z" fill="#FFFFFF" />
 
     <!-- Streamly Wordmark -->
     <g transform="translate(0, 130)">
-      <text text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#F7F7FC" letter-spacing="-1">
-        Stream<tspan fill="#B69AFF">ly</tspan>
+      <text text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#FAF8FF" letter-spacing="-1">
+        Stream<tspan fill="#FFB088">ly</tspan>
       </text>
-      <!-- Accent Violet Dot -->
-      <circle cx="106" cy="-8" r="5" fill="#9165FF" />
+      <!-- Accent Rose Dot -->
+      <circle cx="106" cy="-8" r="5" fill="#FF4D8D" />
     </g>
 
     <!-- Subtitle text -->
-    <text y="175" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="500" font-size="16" fill="#929BB0" letter-spacing="1">
+    <text y="175" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="700" font-size="15" fill="#A8A2C0" letter-spacing="3">
       CINEMATIC STREAMING
     </text>
   </g>

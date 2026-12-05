@@ -28,8 +28,8 @@ export function StreamlyMark({ className, size = "lg" }: { className?: string; s
         <div
             className={cn(
                 box,
-                "bg-gradient-to-tr from-[#9165FF] via-[#A07CFE] to-[#B69AFF] flex items-center justify-center shrink-0",
-                "shadow-[0_0_20px_rgba(145,101,255,0.4)] ring-1 ring-white/20 transition-transform duration-300 hover:scale-105",
+                "bg-gradient-to-tr from-[#FF4D8D] via-[#FF7FB0] to-[#FFB088] flex items-center justify-center shrink-0",
+                "shadow-[0_0_20px_rgba(255,77,141,0.4)] ring-1 ring-white/20 transition-transform duration-300 hover:scale-105",
                 className,
             )}
         >
@@ -43,9 +43,9 @@ export function StreamlyWordmark({ className, size = "lg" }: { className?: strin
     const text = size === "sm" ? "text-base" : size === "xl" ? "text-2xl" : size === "md" ? "text-lg" : "text-xl"
     return (
         <span className={cn("flex items-center tracking-tight select-none", className)}>
-            <span className={cn("font-extrabold text-[#F7F7FC] tracking-tight", text)}>Stream</span>
-            <span className={cn("font-bold text-[#B69AFF]", text)}>ly</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#9165FF] ml-1 mt-1 shadow-[0_0_8px_#9165FF]" />
+            <span className={cn("font-extrabold text-[#FAF8FF] tracking-tight", text)}>Stream</span>
+            <span className={cn("font-bold text-[#FFB088]", text)}>ly</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D8D] ml-1 mt-1 shadow-[0_0_8px_#FF4D8D]" />
         </span>
     )
 }
@@ -166,4 +166,6 @@ export {
     SkipBack,
     SkipForward,
     ArrowRight,
+    History,
+    Trash2,
 } from "lucide-react"

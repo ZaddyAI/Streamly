@@ -4,74 +4,74 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --background: #05070D;
-    --foreground: #F7F7FC;
-    --card: #101522;
-    --card-foreground: #F7F7FC;
-    --popover: #101522;
-    --popover-foreground: #F7F7FC;
-    --primary: #9165FF;
+    --background: #100E1A;
+    --foreground: #FAF8FF;
+    --card: #191528;
+    --card-foreground: #FAF8FF;
+    --popover: #191528;
+    --popover-foreground: #FAF8FF;
+    --primary: #FF4D8D;
     --primary-foreground: #FFFFFF;
-    --secondary: #090D18;
-    --secondary-foreground: #F7F7FC;
-    --muted: #090D18;
-    --muted-foreground: #929BB0;
-    --accent: #171C2C;
-    --accent-foreground: #F7F7FC;
+    --secondary: #151221;
+    --secondary-foreground: #FAF8FF;
+    --muted: #151221;
+    --muted-foreground: #A8A2C0;
+    --accent: #211C35;
+    --accent-foreground: #FAF8FF;
     --destructive: #EF4444;
     --destructive-foreground: #FFFFFF;
     --border: rgba(255, 255, 255, 0.08);
     --input: rgba(255, 255, 255, 0.08);
-    --ring: #9165FF;
-    --chart-1: #9165FF;
-    --chart-2: #B69AFF;
+    --ring: #FF4D8D;
+    --chart-1: #FF4D8D;
+    --chart-2: #FFB088;
     --chart-3: #F59E0B;
-    --chart-4: #10B981;
+    --chart-4: #FDE047;
     --chart-5: #EF4444;
     --radius: 0.875rem;
-    --sidebar: #090D18;
-    --sidebar-foreground: #F7F7FC;
-    --sidebar-primary: #9165FF;
+    --sidebar: #151221;
+    --sidebar-foreground: #FAF8FF;
+    --sidebar-primary: #FF4D8D;
     --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #171C2C;
-    --sidebar-accent-foreground: #F7F7FC;
+    --sidebar-accent: #211C35;
+    --sidebar-accent-foreground: #FAF8FF;
     --sidebar-border: rgba(255, 255, 255, 0.08);
-    --sidebar-ring: #9165FF;
+    --sidebar-ring: #FF4D8D;
 }
 
 .dark {
-    --background: #05070D;
-    --foreground: #F7F7FC;
-    --card: #101522;
-    --card-foreground: #F7F7FC;
-    --popover: #101522;
-    --popover-foreground: #F7F7FC;
-    --primary: #9165FF;
+    --background: #100E1A;
+    --foreground: #FAF8FF;
+    --card: #191528;
+    --card-foreground: #FAF8FF;
+    --popover: #191528;
+    --popover-foreground: #FAF8FF;
+    --primary: #FF4D8D;
     --primary-foreground: #FFFFFF;
-    --secondary: #090D18;
-    --secondary-foreground: #F7F7FC;
-    --muted: #090D18;
-    --muted-foreground: #929BB0;
-    --accent: #171C2C;
-    --accent-foreground: #F7F7FC;
+    --secondary: #151221;
+    --secondary-foreground: #FAF8FF;
+    --muted: #151221;
+    --muted-foreground: #A8A2C0;
+    --accent: #211C35;
+    --accent-foreground: #FAF8FF;
     --destructive: #EF4444;
     --destructive-foreground: #FFFFFF;
     --border: rgba(255, 255, 255, 0.08);
     --input: rgba(255, 255, 255, 0.08);
-    --ring: #9165FF;
-    --chart-1: #9165FF;
-    --chart-2: #B69AFF;
+    --ring: #FF4D8D;
+    --chart-1: #FF4D8D;
+    --chart-2: #FFB088;
     --chart-3: #F59E0B;
-    --chart-4: #10B981;
+    --chart-4: #FDE047;
     --chart-5: #EF4444;
-    --sidebar: #090D18;
-    --sidebar-foreground: #F7F7FC;
-    --sidebar-primary: #9165FF;
+    --sidebar: #151221;
+    --sidebar-foreground: #FAF8FF;
+    --sidebar-primary: #FF4D8D;
     --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #171C2C;
-    --sidebar-accent-foreground: #F7F7FC;
+    --sidebar-accent: #211C35;
+    --sidebar-accent-foreground: #FAF8FF;
     --sidebar-border: rgba(255, 255, 255, 0.08);
-    --sidebar-ring: #9165FF;
+    --sidebar-ring: #FF4D8D;
 }
 
 @theme inline {
@@ -113,25 +113,35 @@
     --color-sidebar-ring: var(--sidebar-ring);
 
     /* Streamly Theme Palette Tokens */
-    --color-brand-primary: #9165FF;
-    --color-brand-highlight: #B69AFF;
-    --color-brand-accent: #9165FF;
-    --color-brand-glow: rgba(145, 101, 255, 0.25);
-    --color-surface-main: #05070D;
-    --color-surface-secondary: #090D18;
-    --color-surface-card: #101522;
-    --color-surface-elevated: #171C2C;
+    --color-brand-primary: #FF4D8D;
+    --color-brand-highlight: #FFB088;
+    --color-brand-accent: #FF4D8D;
+    --color-brand-glow: rgba(255, 77, 141, 0.25);
+    --color-surface-main: #100E1A;
+    --color-surface-secondary: #151221;
+    --color-surface-card: #191528;
+    --color-surface-elevated: #211C35;
     --color-surface-border: rgba(255, 255, 255, 0.08);
-    --color-text-primary: #F7F7FC;
-    --color-text-secondary: #929BB0;
+    --color-text-primary: #FAF8FF;
+    --color-text-secondary: #A8A2C0;
 
     /* Typography */
     --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: "Inter", ui-monospace, SFMono-Regular, monospace;
+    --font-display: "Barlow Condensed", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Palette aliases (Vice Cinema) */
+    --color-vice-bg: #100E1A;
+    --color-vice-surface: #191528;
+    --color-vice-surface-2: #211C35;
+    --color-vice-rose: #FF4D8D;
+    --color-vice-peach: #FFB088;
+    --color-vice-gold: #FDE047;
+    --color-vice-muted: #A8A2C0;
 
     /* Shadows & Glows */
-    --shadow-glow-accent: 0 0 24px -2px rgba(145, 101, 255, 0.4);
-    --shadow-glow-highlight: 0 0 32px 0px rgba(182, 154, 255, 0.35);
+    --shadow-glow-accent: 0 0 24px -2px rgba(255, 77, 141, 0.4);
+    --shadow-glow-highlight: 0 0 32px 0px rgba(255, 176, 136, 0.35);
     --shadow-card-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
     --shadow-shell: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
 }
@@ -147,7 +157,7 @@
     }
 
     body {
-        @apply bg-[#05070D] text-[#F7F7FC];
+        @apply bg-[#100E1A] text-[#FAF8FF];
         font-family: var(--font-sans);
         letter-spacing: -0.01em;
     }
@@ -156,22 +166,22 @@
 /* Ambient cinematic backdrop with subtle midnight-violet illumination */
 .ambient-bg {
     background:
-        radial-gradient(1200px 750px at 12% 10%, rgba(145, 101, 255, 0.12) 0%, transparent 65%),
-        radial-gradient(1100px 700px at 90% 80%, rgba(182, 154, 255, 0.08) 0%, transparent 60%),
-        radial-gradient(900px 600px at 50% 110%, rgba(145, 101, 255, 0.07) 0%, transparent 55%),
-        #05070D;
+        radial-gradient(1200px 750px at 12% 10%, rgba(255, 77, 141, 0.12) 0%, transparent 65%),
+        radial-gradient(1100px 700px at 90% 80%, rgba(255, 176, 136, 0.08) 0%, transparent 60%),
+        radial-gradient(900px 600px at 50% 110%, rgba(255, 77, 141, 0.07) 0%, transparent 55%),
+        #100E1A;
 }
 
 /* Sophisticated glass surface */
 .glass-card {
-    background: rgba(16, 21, 34, 0.75);
+    background: rgba(25, 21, 40, 0.75);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-card-elevated {
-    background: rgba(23, 28, 44, 0.85);
+    background: rgba(33, 28, 53, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -184,17 +194,17 @@
 }
 
 ::-webkit-scrollbar-track {
-    background: #090D18;
+    background: #151221;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #171C2C;
+    background: #211C35;
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #9165FF;
+    background: #FF4D8D;
 }
 
 /* Hide scrollbar for horizontal rails */
@@ -205,4 +215,52 @@
 .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
+}
+
+/* ===== Vice Cinema display typography ===== */
+@layer components {
+    .display-heading {
+        font-family: var(--font-display);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.05;
+    }
+
+    .display-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        line-height: 1.08;
+    }
+
+    .badge-mono {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.6875rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    /* Floating frosted pill navigation */
+    .frosted-pill {
+        background: rgba(25, 21, 40, 0.72);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Rose -> peach brand gradient */
+    .gradient-rose {
+        background-image: linear-gradient(120deg, #FF4D8D 0%, #FFB088 100%);
+    }
+
+    .text-gradient-rose {
+        background-image: linear-gradient(120deg, #FF4D8D 0%, #FFB088 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
 }

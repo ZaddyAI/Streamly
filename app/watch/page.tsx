@@ -24,6 +24,7 @@ import { getSeasonDetails, getTVShowDetails, getMovieDetails, getImageUrl } from
 import type { Episode, TVShowDetails, Movie } from "@/lib/tmdb"
 import { cn } from "@/lib/utils"
 import { upsertContinueWatchingEntry } from "@/lib/continue-watching"
+import { recordWatchHistory } from "@/lib/watch-history"
 import { SafeImage } from "@/components/safe-image"
 import WatchLoading from "./loading"
 
@@ -494,10 +495,12 @@ function WatchContent() {
         // Estimated total runtime (seconds) as a fallback when the player
         // doesn't report a duration via postMessage
         let runtimeMinutes = 0
+        let episodeTitle: string | undefined
         if (isTV) {
             const currentEp = episodes.find(
                 (e) => e.season_number === season && e.episode_number === episode,
             )
+            episodeTitle = currentEp?.name || undefined
             runtimeMinutes =
                 Number((currentEp as any)?.runtime) ||
                 Number(tvShowData?.episode_run_time?.[0]) ||
@@ -513,18 +516,35 @@ function WatchContent() {
                 ? Math.min(Math.max(player.currentTime, 0), duration)
                 : Math.max(player.currentTime, 0)
 
+        const backdropPath = isTV ? tvShowData?.backdrop_path : movieData?.backdrop_path
+
         upsertContinueWatchingEntry({
             id: Number(id),
             type: isTV ? "tv" : "movie",
             title: mediaTitle,
             poster_path: posterPath,
-            backdrop_path: isTV ? tvShowData?.backdrop_path : movieData?.backdrop_path,
+            backdrop_path: backdropPath,
             season,
             episode,
             currentTime,
             duration,
         })
-    }, [id, type, currentSeason, currentEpisode, mediaTitle, posterPath, tvShowData, movieData, episodes])
+
+        recordWatchHistory({
+            id: Number(id),
+            type: isTV ? "tv" : "movie",
+            title: mediaTitle,
+            episodeTitle,
+            poster_path: posterPath,
+            backdrop_path: backdropPath,
+            vote_average: rating,
+            release_date: isTV ? tvShowData?.first_air_date : movieData?.release_date,
+            season,
+            episode,
+            currentTime,
+            duration,
+        })
+    }, [id, type, currentSeason, currentEpisode, mediaTitle, posterPath, rating, tvShowData, movieData, episodes])
 
     // Reset tracked player time whenever the loaded media changes
     // (server / season / episode switch)
@@ -588,19 +608,19 @@ function WatchContent() {
     if (!isValidId) {
         return (
             <div className="glass-card rounded-3xl p-10 sm:p-14 text-center space-y-5 max-w-xl mx-auto my-10">
-                <div className="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mx-auto text-[#929BB0]">
+                <div className="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mx-auto text-[#A8A2C0]">
                     {type === "tv" ? <Tv className="w-7 h-7" /> : <Film className="w-7 h-7" />}
                 </div>
                 <div className="space-y-2">
-                    <h1 className="text-2xl font-extrabold text-[#F7F7FC]">Nothing to play</h1>
-                    <p className="text-sm text-[#929BB0] leading-relaxed">
+                    <h1 className="text-2xl font-extrabold text-[#FAF8FF]">Nothing to play</h1>
+                    <p className="text-sm text-[#A8A2C0] leading-relaxed">
                         This link doesn&apos;t point at a playable title. Head back to the catalogue and pick
                         something to watch.
                     </p>
                 </div>
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white font-semibold text-sm shadow-[0_0_24px_rgba(145,101,255,0.4)] transition-all hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white font-semibold text-sm shadow-[0_0_24px_rgba(255,77,141,0.4)] transition-all hover:-translate-y-0.5"
                 >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back to Home</span>
@@ -613,18 +633,18 @@ function WatchContent() {
         <div className="flex flex-col flex-1 space-y-6">
             <div className="space-y-6 flex-1">
                 {/* Header: Back Link, Media Banner & Stream Source Status */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#101522] border border-white/[0.08]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#191528] border border-white/[0.08]">
                     <div className="flex items-center gap-3.5 min-w-0">
                         <Link
                             href={`/${type}?id=${id}`}
-                            className="inline-flex items-center gap-2 text-xs font-semibold text-[#929BB0] hover:text-[#F7F7FC] transition-colors bg-[#171C2C] border border-white/[0.08] hover:border-[#9165FF]/40 px-3 py-2 rounded-xl shrink-0"
+                            className="inline-flex items-center gap-2 text-xs font-semibold text-[#A8A2C0] hover:text-[#FAF8FF] transition-colors bg-[#211C35] border border-white/[0.08] hover:border-[#FF4D8D]/40 px-3 py-2 rounded-xl shrink-0"
                         >
                             <ArrowLeft className="w-3.5 h-3.5" />
                             <span className="hidden sm:inline">Back</span>
                         </Link>
 
                         {/* Media Poster Thumbnail with Streamly Logo Fallback */}
-                        <div className="relative w-9 h-13 aspect-[2/3] rounded-lg overflow-hidden bg-[#171C2C] border border-white/[0.08] shrink-0">
+                        <div className="relative w-9 h-13 aspect-[2/3] rounded-lg overflow-hidden bg-[#211C35] border border-white/[0.08] shrink-0">
                             <SafeImage
                                 src={posterPath ? getImageUrl(posterPath, "w500") : "/placeholder.svg"}
                                 fallbackSrc="/placeholder.svg"
@@ -637,17 +657,17 @@ function WatchContent() {
 
                         {/* Title & Metadata */}
                         <div className="min-w-0 space-y-0.5">
-                            <h1 className="text-sm sm:text-base font-bold text-[#F7F7FC] truncate">
+                            <h1 className="text-sm sm:text-base font-bold text-[#FAF8FF] truncate">
                                 {mediaTitle || (type === "tv" ? "TV Show" : "Movie")}
                             </h1>
-                            <div className="flex items-center gap-2 text-xs text-[#929BB0]">
-                                <span className="inline-flex items-center gap-1 font-semibold text-[#B69AFF]">
+                            <div className="flex items-center gap-2 text-xs text-[#A8A2C0]">
+                                <span className="inline-flex items-center gap-1 font-semibold text-[#FFB088]">
                                     {type === "tv" ? <Tv className="w-3 h-3" /> : <Film className="w-3 h-3" />}
                                     <span>{type === "tv" ? `S${currentSeason} : E${currentEpisode}` : "Movie"}</span>
                                 </span>
                                 {rating && rating > 0 && (
-                                    <span className="inline-flex items-center gap-1 text-amber-400 font-semibold">
-                                        <Star className="w-3 h-3 fill-amber-400" />
+                                    <span className="inline-flex items-center gap-1 text-[#FDE047] font-semibold">
+                                        <Star className="w-3 h-3 fill-[#FDE047]" />
                                         <span>{rating.toFixed(1)}</span>
                                     </span>
                                 )}
@@ -656,8 +676,8 @@ function WatchContent() {
                     </div>
 
                     {selectedServer && (
-                        <div className="flex items-center gap-2 text-xs text-[#929BB0] shrink-0">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10B981]" />
+                        <div className="flex items-center gap-2 text-xs text-[#A8A2C0] shrink-0">
+                            <span className="w-2 h-2 rounded-full bg-[#FF4D8D] animate-pulse shadow-[0_0_8px_#FF4D8D]" />
                             <span className="hidden sm:inline">Source:</span>
                             <strong className="text-white font-medium">{selectedServer.name}</strong>
                         </div>
@@ -666,12 +686,12 @@ function WatchContent() {
 
                 {/* Cinematic Player Stage */}
                 <div>
-                    <div className="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-[0_20px_60px_-10px_rgba(0,0,0,0.95)] border border-white/[0.1] group">
+                    <div className="relative w-full aspect-video max-h-[calc(100vh-9rem)] bg-black rounded-3xl overflow-hidden shadow-[0_20px_60px_-10px_rgba(0,0,0,0.95)] border border-white/[0.1] group">
                         {loading || checkingServers || !selectedServer ? (
-                            <div className="absolute inset-0 flex items-center justify-center bg-[#05070D]">
+                            <div className="absolute inset-0 flex items-center justify-center bg-[#100E1A]">
                                 <div className="flex flex-col items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full border-2 border-[#9165FF] border-t-transparent animate-spin shadow-[0_0_15px_#9165FF]" />
-                                    <p className="text-xs sm:text-sm text-[#929BB0] font-medium">
+                                    <div className="w-12 h-12 rounded-full border-2 border-[#FF4D8D] border-t-transparent animate-spin shadow-[0_0_15px_#FF4D8D]" />
+                                    <p className="text-xs sm:text-sm text-[#A8A2C0] font-medium">
                                         {checkingServers ? "Connecting to streaming sources..." : "Loading media..."}
                                     </p>
                                 </div>
@@ -694,19 +714,19 @@ function WatchContent() {
 
                     {/* Quick Episode Navigation Bar for TV Series */}
                     {type === "tv" && (
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#101522] border border-white/[0.08]">
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#191528] border border-white/[0.08]">
                             <div className="flex items-center gap-2">
                                 <button
                                     type="button"
                                     onClick={goToPrevEpisode}
                                     disabled={!hasPrevEpisode}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#171C2C] border border-white/[0.08] text-xs font-semibold text-[#F7F7FC] hover:border-[#9165FF]/40 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#211C35] border border-white/[0.08] text-xs font-semibold text-[#FAF8FF] hover:border-[#FF4D8D]/40 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                                 >
                                     <SkipBack className="w-3.5 h-3.5" />
                                     <span>Prev Ep</span>
                                 </button>
 
-                                <span className="text-xs font-bold text-[#B69AFF] px-2 py-1 rounded-lg bg-[#9165FF]/15 border border-[#9165FF]/20">
+                                <span className="text-xs font-bold text-[#FFB088] px-2 py-1 rounded-lg bg-[#FF4D8D]/15 border border-[#FF4D8D]/20">
                                     S{currentSeason} : E{currentEpisode}
                                 </span>
 
@@ -714,7 +734,7 @@ function WatchContent() {
                                     type="button"
                                     onClick={goToNextEpisode}
                                     disabled={!hasNextEpisode}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#171C2C] border border-white/[0.08] text-xs font-semibold text-[#F7F7FC] hover:border-[#9165FF]/40 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#211C35] border border-white/[0.08] text-xs font-semibold text-[#FAF8FF] hover:border-[#FF4D8D]/40 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                                 >
                                     <span>Next Ep</span>
                                     <SkipForward className="w-3.5 h-3.5" />
@@ -723,18 +743,18 @@ function WatchContent() {
 
                             {/* Direct Jump to Episode # Input */}
                             <form onSubmit={handleJumpSubmit} className="flex items-center gap-2">
-                                <label className="text-xs text-[#929BB0] hidden sm:inline">Jump to:</label>
+                                <label className="text-xs text-[#A8A2C0] hidden sm:inline">Jump to:</label>
                                 <input
                                     type="number"
                                     min="1"
                                     value={jumpInput}
                                     onChange={(e) => setJumpInput(e.target.value)}
                                     placeholder="Ep #"
-                                    className="w-20 bg-[#171C2C] text-xs text-center text-[#F7F7FC] placeholder-[#929BB0]/60 rounded-xl px-2 py-1.5 border border-white/[0.08] focus:outline-none focus:border-[#9165FF]/60"
+                                    className="w-20 bg-[#211C35] text-xs text-center text-[#FAF8FF] placeholder-[#A8A2C0]/60 rounded-xl px-2 py-1.5 border border-white/[0.08] focus:outline-none focus:border-[#FF4D8D]/60"
                                 />
                                 <button
                                     type="submit"
-                                    className="px-3 py-1.5 rounded-xl bg-[#9165FF] hover:bg-[#7B46F6] text-white text-xs font-semibold shadow-[0_0_10px_rgba(145,101,255,0.3)] transition-all"
+                                    className="px-3 py-1.5 rounded-xl bg-[#FF4D8D] hover:bg-[#FFB088] text-white text-xs font-semibold shadow-[0_0_10px_rgba(255,77,141,0.3)] transition-all"
                                 >
                                     Go
                                 </button>
@@ -744,13 +764,13 @@ function WatchContent() {
 
                     {/* Season & Episode Detailed Selector (Built for all seasons 1..50+ with wheel scroll & wrap grid) */}
                     {type === "tv" && tvShowData && (
-                        <div className="mt-4 p-5 rounded-2xl bg-[#101522] border border-white/[0.08] space-y-4">
+                        <div className="mt-4 p-5 rounded-2xl bg-[#191528] border border-white/[0.08] space-y-4">
                             <div className="flex items-center justify-between flex-wrap gap-2">
-                                <h3 className="text-xs font-bold text-[#B69AFF] uppercase tracking-wider">
+                                <h3 className="text-xs font-bold text-[#FFB088] uppercase tracking-wider">
                                     Browse Seasons & Episodes ({completeWatchSeasons.length} Seasons)
                                 </h3>
                                 {episodes.length > 0 && (
-                                    <span className="text-xs text-[#929BB0]">
+                                    <span className="text-xs text-[#A8A2C0]">
                                         {episodes.length} episodes in Season {currentSeason}
                                     </span>
                                 )}
@@ -758,9 +778,9 @@ function WatchContent() {
 
                             {/* Complete Season Chips Bar with Flanking Controls & Wrap Toggle (Fixes 14-season limit) */}
                             {completeWatchSeasons.length > 1 && (
-                                <div className="space-y-2 bg-[#171C2C]/50 p-3 rounded-xl border border-white/[0.06]">
+                                <div className="space-y-2 bg-[#211C35]/50 p-3 rounded-xl border border-white/[0.06]">
                                     <div className="flex items-center justify-between text-xs">
-                                        <span className="text-[11px] text-[#929BB0]">
+                                        <span className="text-[11px] text-[#A8A2C0]">
                                             Select Season:
                                         </span>
                                         {completeWatchSeasons.length > 10 && (
@@ -769,7 +789,7 @@ function WatchContent() {
                                                 onClick={() =>
                                                     setSeasonBarLayout((prev) => (prev === "row" ? "wrap" : "row"))
                                                 }
-                                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B69AFF] hover:text-white"
+                                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FFB088] hover:text-white"
                                             >
                                                 <Layers className="w-3 h-3" />
                                                 <span>
@@ -788,7 +808,7 @@ function WatchContent() {
                                                 onClick={() => scrollSeasonBar("left")}
                                                 disabled={!canScrollSeasonLeft}
                                                 aria-label="Scroll seasons left"
-                                                className="shrink-0 w-7 h-7 rounded-lg bg-[#101522] border border-white/[0.08] text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#9165FF] transition-all"
+                                                className="shrink-0 w-7 h-7 rounded-lg bg-[#191528] border border-white/[0.08] text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#FF4D8D] transition-all"
                                             >
                                                 <ChevronLeft className="w-3.5 h-3.5" />
                                             </button>
@@ -797,7 +817,7 @@ function WatchContent() {
                                                 ref={seasonScrollRef}
                                                 onScroll={checkSeasonScroll}
                                                 onWheel={handleSeasonWheel}
-                                                className="flex-1 flex gap-1.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth scrollbar-thin scrollbar-thumb-white/10 hover:scrollbar-thumb-[#9165FF]/50 scrollbar-track-transparent"
+                                                className="flex-1 flex gap-1.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth scrollbar-thin scrollbar-thumb-white/10 hover:scrollbar-thumb-[#FF4D8D]/50 scrollbar-track-transparent"
                                             >
                                                 {completeWatchSeasons.map((season) => {
                                                     const active = season.season_number.toString() === currentSeason
@@ -814,8 +834,8 @@ function WatchContent() {
                                                             className={cn(
                                                                 "flex-none px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all",
                                                                 active
-                                                                    ? "bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white shadow-[0_0_12px_rgba(145,101,255,0.4)]"
-                                                                    : "bg-[#101522] border border-white/[0.08] text-[#929BB0] hover:text-[#F7F7FC] hover:bg-[#1F2538]",
+                                                                    ? "bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white shadow-[0_0_12px_rgba(255,77,141,0.4)]"
+                                                                    : "bg-[#191528] border border-white/[0.08] text-[#A8A2C0] hover:text-[#FAF8FF] hover:bg-[#2B2544]",
                                                             )}
                                                         >
                                                             {season.name}
@@ -829,7 +849,7 @@ function WatchContent() {
                                                 onClick={() => scrollSeasonBar("right")}
                                                 disabled={!canScrollSeasonRight}
                                                 aria-label="Scroll seasons right"
-                                                className="shrink-0 w-7 h-7 rounded-lg bg-[#101522] border border-white/[0.08] text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#9165FF] transition-all"
+                                                className="shrink-0 w-7 h-7 rounded-lg bg-[#191528] border border-white/[0.08] text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#FF4D8D] transition-all"
                                             >
                                                 <ChevronRight className="w-3.5 h-3.5" />
                                             </button>
@@ -850,8 +870,8 @@ function WatchContent() {
                                                         className={cn(
                                                             "px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all",
                                                             active
-                                                                ? "bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white shadow-[0_0_12px_rgba(145,101,255,0.4)]"
-                                                                : "bg-[#101522] border border-white/[0.08] text-[#929BB0] hover:text-[#F7F7FC] hover:bg-[#1F2538]",
+                                                                ? "bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white shadow-[0_0_12px_rgba(255,77,141,0.4)]"
+                                                                : "bg-[#191528] border border-white/[0.08] text-[#A8A2C0] hover:text-[#FAF8FF] hover:bg-[#2B2544]",
                                                         )}
                                                     >
                                                         {season.name}
@@ -866,7 +886,7 @@ function WatchContent() {
                             {/* Dropdowns for Season and Episode */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-xs text-[#929BB0] mb-1.5 block">Season Dropdown</label>
+                                    <label className="text-xs text-[#A8A2C0] mb-1.5 block">Season Dropdown</label>
                                     <Select
                                         value={currentSeason}
                                         onValueChange={(val) => {
@@ -875,15 +895,15 @@ function WatchContent() {
                                             router.push(`/watch?id=${id}&type=tv&season=${val}&episode=1`)
                                         }}
                                     >
-                                        <SelectTrigger className="w-full bg-[#171C2C] border-white/[0.08] text-white rounded-xl h-10">
+                                        <SelectTrigger className="w-full bg-[#211C35] border-white/[0.08] text-white rounded-xl h-10">
                                             <SelectValue placeholder="Select season" />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-[#101522] border-white/[0.1] text-white max-h-72">
+                                        <SelectContent className="bg-[#191528] border-white/[0.1] text-white max-h-72">
                                             {completeWatchSeasons.map((season) => (
                                                 <SelectItem
                                                     key={season.season_number}
                                                     value={season.season_number.toString()}
-                                                    className="text-xs hover:bg-[#171C2C]"
+                                                    className="text-xs hover:bg-[#211C35]"
                                                 >
                                                     {season.name}{" "}
                                                     {season.episode_count ? `(${season.episode_count} eps)` : ""}
@@ -894,7 +914,7 @@ function WatchContent() {
                                 </div>
 
                                 <div>
-                                    <label className="text-xs text-[#929BB0] mb-1.5 block">Episode Dropdown</label>
+                                    <label className="text-xs text-[#A8A2C0] mb-1.5 block">Episode Dropdown</label>
                                     <Select
                                         value={currentEpisode}
                                         onValueChange={(val) => {
@@ -902,15 +922,15 @@ function WatchContent() {
                                             router.push(`/watch?id=${id}&type=tv&season=${currentSeason}&episode=${val}`)
                                         }}
                                     >
-                                        <SelectTrigger className="w-full bg-[#171C2C] border-white/[0.08] text-white rounded-xl h-10">
+                                        <SelectTrigger className="w-full bg-[#211C35] border-white/[0.08] text-white rounded-xl h-10">
                                             <SelectValue placeholder="Select episode" />
                                         </SelectTrigger>
-                                        <SelectContent className="bg-[#101522] border-white/[0.1] text-white max-h-72">
+                                        <SelectContent className="bg-[#191528] border-white/[0.1] text-white max-h-72">
                                             {visibleSelectEpisodes.map((episode) => (
                                                 <SelectItem
                                                     key={episode.id}
                                                     value={episode.episode_number.toString()}
-                                                    className="text-xs hover:bg-[#171C2C]"
+                                                    className="text-xs hover:bg-[#211C35]"
                                                 >
                                                     Ep {episode.episode_number}: {episode.name}
                                                 </SelectItem>
@@ -923,7 +943,7 @@ function WatchContent() {
                             {/* Batch Range Navigator for long-running shows (e.g. Anime with 500-1000+ episodes) */}
                             {episodeBatches.length > 0 && (
                                 <div className="space-y-1.5 pt-2 border-t border-white/[0.04]">
-                                    <div className="text-[11px] text-[#929BB0]">
+                                    <div className="text-[11px] text-[#A8A2C0]">
                                         Filter episode list by range:
                                     </div>
                                     <div className="flex gap-1.5 overflow-x-auto scrollbar-hide py-1">
@@ -935,8 +955,8 @@ function WatchContent() {
                                                 className={cn(
                                                     "px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all",
                                                     selectedRange === batch.index
-                                                        ? "bg-[#9165FF] text-white shadow-[0_0_10px_rgba(145,101,255,0.4)]"
-                                                        : "bg-[#171C2C] text-[#929BB0] hover:text-white border border-white/[0.06]",
+                                                        ? "bg-[#FF4D8D] text-white shadow-[0_0_10px_rgba(255,77,141,0.4)]"
+                                                        : "bg-[#211C35] text-[#A8A2C0] hover:text-white border border-white/[0.06]",
                                                 )}
                                             >
                                                 {batch.label}
@@ -951,16 +971,16 @@ function WatchContent() {
                     {/* Streaming Sources Selector */}
                     <div className="glass-card mt-6 space-y-4 rounded-3xl p-6">
                         <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2 text-sm font-bold text-[#F7F7FC]">
-                                <Monitor className="h-4 w-4 text-[#9165FF]" />
+                            <div className="flex items-center gap-2 text-sm font-bold text-[#FAF8FF]">
+                                <Monitor className="h-4 w-4 text-[#FF4D8D]" />
                                 <span>Streaming Sources</span>
                                 {probing && (
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#929BB0]" />
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#A8A2C0]" />
                                 )}
                             </div>
-                            <div className="flex items-center gap-3 text-xs text-[#929BB0]">
+                            <div className="flex items-center gap-3 text-xs text-[#A8A2C0]">
                                 <div className="flex items-center gap-1">
-                                    <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
+                                    <CheckCircle className="h-3.5 w-3.5 text-[#FDE047]" />
                                     <span>Active</span>
                                 </div>
                                 <div className="flex items-center gap-1">
@@ -992,10 +1012,10 @@ function WatchContent() {
                                             className={cn(
                                                 "flex items-center justify-between gap-2 p-3 rounded-xl border text-xs sm:text-sm font-medium transition-all relative",
                                                 isSelected
-                                                    ? "bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white border-transparent shadow-[0_0_18px_rgba(145,101,255,0.4)]"
+                                                    ? "bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white border-transparent shadow-[0_0_18px_rgba(255,77,141,0.4)]"
                                                     : server.isAvailable
-                                                        ? "bg-[#101522] hover:bg-[#171C2C] text-[#F7F7FC] border-white/[0.08] hover:border-[#9165FF]/40"
-                                                        : "bg-white/[0.02] text-[#929BB0]/40 border-white/[0.04] cursor-not-allowed opacity-60",
+                                                        ? "bg-[#191528] hover:bg-[#211C35] text-[#FAF8FF] border-white/[0.08] hover:border-[#FF4D8D]/40"
+                                                        : "bg-white/[0.02] text-[#A8A2C0]/40 border-white/[0.04] cursor-not-allowed opacity-60",
                                             )}
                                         >
                                             <div className="flex items-center gap-2 truncate">
@@ -1007,7 +1027,7 @@ function WatchContent() {
                                                 <CheckCircle
                                                     className={cn(
                                                         "h-3.5 w-3.5 shrink-0",
-                                                        isSelected ? "text-white" : "text-emerald-500",
+                                                        isSelected ? "text-white" : "text-[#FDE047]",
                                                     )}
                                                 />
                                             ) : (

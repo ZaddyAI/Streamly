@@ -233,16 +233,16 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
             {/* Header: Title, Season Count, Season Dropdown & View Mode Switcher */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC] tracking-tight flex items-center gap-2">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide flex items-center gap-2">
                         <span>Seasons & Episodes</span>
                         {mainSeasons.length > 1 && (
-                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#9165FF]/15 border border-[#9165FF]/30 text-[#B69AFF]">
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FF4D8D]/15 border border-[#FF4D8D]/30 text-[#FFB088]">
                                 {mainSeasons.length} Seasons
                             </span>
                         )}
                     </h2>
                     {!loading && (
-                        <p className="text-xs text-[#929BB0]">
+                        <p className="text-xs text-[#A8A2C0]">
                             {activeSeasonMeta?.name} · {episodes.length}{" "}
                             {episodes.length === 1 ? "episode" : "episodes"}
                         </p>
@@ -257,15 +257,15 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                             value={activeSeason.toString()}
                             onValueChange={(val) => setActiveSeason(Number(val))}
                         >
-                            <SelectTrigger className="w-full bg-[#101522] border-white/[0.08] text-xs font-semibold text-[#F7F7FC] rounded-xl h-9 hover:border-[#9165FF]/40">
+                            <SelectTrigger className="w-full bg-[#191528] border-white/[0.08] text-xs font-semibold text-[#FAF8FF] rounded-xl h-9 hover:border-[#FF4D8D]/40">
                                 <SelectValue placeholder="Choose Season" />
                             </SelectTrigger>
-                            <SelectContent className="bg-[#101522] border-white/[0.1] text-white max-h-80">
+                            <SelectContent className="bg-[#191528] border-white/[0.1] text-white max-h-80">
                                 {mainSeasons.map((season) => (
                                     <SelectItem
                                         key={season.season_number}
                                         value={season.season_number.toString()}
-                                        className="text-xs font-medium hover:bg-[#171C2C] focus:bg-[#171C2C]"
+                                        className="text-xs font-medium hover:bg-[#211C35] focus:bg-[#211C35]"
                                     >
                                         {season.name}{" "}
                                         {season.episode_count ? `(${season.episode_count} eps)` : ""}
@@ -276,7 +276,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                     </div>
 
                     {/* View Switcher: Detailed Cards vs. Compact Number Grid */}
-                    <div className="flex items-center rounded-xl bg-[#101522] border border-white/[0.08] p-0.5">
+                    <div className="flex items-center rounded-xl bg-[#191528] border border-white/[0.08] p-0.5">
                         <button
                             type="button"
                             onClick={() => setViewMode("cards")}
@@ -285,8 +285,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                             className={cn(
                                 "p-1.5 rounded-lg transition-all",
                                 viewMode === "cards"
-                                    ? "bg-[#9165FF] text-white shadow-[0_0_10px_rgba(145,101,255,0.4)]"
-                                    : "text-[#929BB0] hover:text-[#F7F7FC]",
+                                    ? "bg-[#FF4D8D] text-white shadow-[0_0_10px_rgba(255,77,141,0.4)]"
+                                    : "text-[#A8A2C0] hover:text-[#FAF8FF]",
                             )}
                         >
                             <List className="w-4 h-4" />
@@ -299,8 +299,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                             className={cn(
                                 "p-1.5 rounded-lg transition-all",
                                 viewMode === "grid"
-                                    ? "bg-[#9165FF] text-white shadow-[0_0_10px_rgba(145,101,255,0.4)]"
-                                    : "text-[#929BB0] hover:text-[#F7F7FC]",
+                                    ? "bg-[#FF4D8D] text-white shadow-[0_0_10px_rgba(255,77,141,0.4)]"
+                                    : "text-[#A8A2C0] hover:text-[#FAF8FF]",
                             )}
                         >
                             <LayoutGrid className="w-4 h-4" />
@@ -311,13 +311,13 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
 
             {/* Season Bar Controls & Layout (Fixes the 14-season limit by providing permanent flanking controls, wheel scrolling, & wrap mode) */}
             {mainSeasons.length > 1 && (
-                <div className="space-y-2.5 bg-[#101522]/60 p-3.5 rounded-2xl border border-white/[0.06]">
+                <div className="space-y-2.5 bg-[#191528]/60 p-3.5 rounded-2xl border border-white/[0.06]">
                     {/* Top sub-bar: Batch Jumps & Wrap Toggle */}
                     <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
                         {/* Quick Season Batch Jumps (e.g. S1–S10, S11–S20...) */}
                         {seasonBatches.length > 0 ? (
                             <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide py-0.5">
-                                <span className="text-[11px] text-[#929BB0] font-medium mr-1 hidden sm:inline">
+                                <span className="text-[11px] text-[#A8A2C0] font-medium mr-1 hidden sm:inline">
                                     Jump:
                                 </span>
                                 {seasonBatches.map((batch) => {
@@ -332,8 +332,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                             className={cn(
                                                 "px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all",
                                                 isWithin
-                                                    ? "bg-[#9165FF]/25 text-[#B69AFF] border border-[#9165FF]/40 shadow-[0_0_8px_rgba(145,101,255,0.25)]"
-                                                    : "bg-[#171C2C] border border-white/[0.06] text-[#929BB0] hover:text-[#F7F7FC] hover:bg-[#1F2538]",
+                                                    ? "bg-[#FF4D8D]/25 text-[#FFB088] border border-[#FF4D8D]/40 shadow-[0_0_8px_rgba(255,77,141,0.25)]"
+                                                    : "bg-[#211C35] border border-white/[0.06] text-[#A8A2C0] hover:text-[#FAF8FF] hover:bg-[#2B2544]",
                                             )}
                                         >
                                             {batch.label}
@@ -342,7 +342,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                 })}
                             </div>
                         ) : (
-                            <div className="text-[11px] text-[#929BB0]">
+                            <div className="text-[11px] text-[#A8A2C0]">
                                 Showing Season <strong>{activeSeason}</strong> of <strong>{mainSeasons.length}</strong>
                             </div>
                         )}
@@ -354,7 +354,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                 onClick={() =>
                                     setSeasonBarLayout((prev) => (prev === "row" ? "wrap" : "row"))
                                 }
-                                className="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#171C2C] border border-white/[0.08] hover:border-[#9165FF]/40 text-[#B69AFF] hover:text-white transition-all"
+                                className="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#211C35] border border-white/[0.08] hover:border-[#FF4D8D]/40 text-[#FFB088] hover:text-white transition-all"
                             >
                                 <Layers className="w-3 h-3" />
                                 <span>
@@ -375,7 +375,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                 onClick={() => scrollSeasonBar("left")}
                                 disabled={!canScrollSeasonLeft}
                                 aria-label="Scroll seasons left"
-                                className="shrink-0 w-8 h-8 rounded-xl bg-[#171C2C] border border-white/[0.08] hover:border-[#9165FF]/50 text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#9165FF] transition-all shadow-sm"
+                                className="shrink-0 w-8 h-8 rounded-xl bg-[#211C35] border border-white/[0.08] hover:border-[#FF4D8D]/50 text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#FF4D8D] transition-all shadow-sm"
                             >
                                 <ChevronLeft className="w-4 h-4" />
                             </button>
@@ -385,7 +385,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                 ref={seasonScrollRef}
                                 onScroll={checkSeasonScroll}
                                 onWheel={handleSeasonWheel}
-                                className="flex-1 flex gap-2 overflow-x-auto pb-1 pt-0.5 scroll-smooth scrollbar-thin scrollbar-thumb-white/10 hover:scrollbar-thumb-[#9165FF]/50 scrollbar-track-transparent"
+                                className="flex-1 flex gap-2 overflow-x-auto pb-1 pt-0.5 scroll-smooth scrollbar-thin scrollbar-thumb-white/10 hover:scrollbar-thumb-[#FF4D8D]/50 scrollbar-track-transparent"
                             >
                                 {mainSeasons.map((season) => {
                                     const active = season.season_number === activeSeason
@@ -399,8 +399,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                             className={cn(
                                                 "flex-none px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap",
                                                 active
-                                                    ? "bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white shadow-[0_0_15px_rgba(145,101,255,0.4)]"
-                                                    : "bg-[#171C2C] border border-white/[0.08] text-[#929BB0] hover:text-[#F7F7FC] hover:bg-[#1F2538]",
+                                                    ? "bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white shadow-[0_0_15px_rgba(255,77,141,0.4)]"
+                                                    : "bg-[#211C35] border border-white/[0.08] text-[#A8A2C0] hover:text-[#FAF8FF] hover:bg-[#2B2544]",
                                             )}
                                         >
                                             <span>{season.name}</span>
@@ -420,7 +420,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                 onClick={() => scrollSeasonBar("right")}
                                 disabled={!canScrollSeasonRight}
                                 aria-label="Scroll seasons right"
-                                className="shrink-0 w-8 h-8 rounded-xl bg-[#171C2C] border border-white/[0.08] hover:border-[#9165FF]/50 text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#9165FF] transition-all shadow-sm"
+                                className="shrink-0 w-8 h-8 rounded-xl bg-[#211C35] border border-white/[0.08] hover:border-[#FF4D8D]/50 text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#FF4D8D] transition-all shadow-sm"
                             >
                                 <ChevronRight className="w-4 h-4" />
                             </button>
@@ -439,8 +439,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                         className={cn(
                                             "px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap",
                                             active
-                                                ? "bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white shadow-[0_0_15px_rgba(145,101,255,0.4)]"
-                                                : "bg-[#171C2C] border border-white/[0.08] text-[#929BB0] hover:text-[#F7F7FC] hover:bg-[#1F2538]",
+                                                ? "bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white shadow-[0_0_15px_rgba(255,77,141,0.4)]"
+                                                : "bg-[#211C35] border border-white/[0.08] text-[#A8A2C0] hover:text-[#FAF8FF] hover:bg-[#2B2544]",
                                         )}
                                     >
                                         <span>{season.name}</span>
@@ -458,9 +458,9 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
             )}
 
             {/* Active Season Spotlight Card (Directly displays Season Poster with Streamly logo fallback!) */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#101522] via-[#171C2C]/50 to-[#101522] border border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-[#191528] via-[#211C35]/50 to-[#191528] border border-white/[0.08]">
                 {/* Season Poster with Streamly Logo Fallback */}
-                <div className="relative w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden bg-[#171C2C] border border-white/[0.1] shrink-0 shadow-lg">
+                <div className="relative w-20 sm:w-24 aspect-[2/3] rounded-xl overflow-hidden bg-[#211C35] border border-white/[0.1] shrink-0 shadow-lg">
                     <SafeImage
                         src={
                             activeSeasonMeta?.poster_path
@@ -478,19 +478,19 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                 {/* Season Metadata & Quick Premiere Action */}
                 <div className="flex-1 min-w-0 space-y-1.5 text-center sm:text-left">
                     <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#9165FF]/20 border border-[#9165FF]/30 text-[#B69AFF]">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FF4D8D]/20 border border-[#FF4D8D]/30 text-[#FFB088]">
                             Current Selection
                         </span>
-                        <span className="text-xs text-[#929BB0]">
+                        <span className="text-xs text-[#A8A2C0]">
                             {episodes.length} Episodes available
                         </span>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold text-[#F7F7FC] tracking-tight">
+                    <h3 className="text-base sm:text-lg font-bold text-[#FAF8FF] tracking-tight">
                         {activeSeasonMeta?.name || `Season ${activeSeason}`}
                     </h3>
 
-                    <p className="text-xs text-[#929BB0] line-clamp-2 max-w-2xl">
+                    <p className="text-xs text-[#A8A2C0] line-clamp-2 max-w-2xl">
                         Stream all episodes from {activeSeasonMeta?.name || `Season ${activeSeason}`}. Select any episode card below to launch full playback.
                     </p>
                 </div>
@@ -499,7 +499,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                 {episodes.length > 0 && (
                     <Link
                         href={`/watch?id=${tvId}&type=tv&season=${activeSeason}&episode=${episodes[0]?.episode_number || 1}`}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#9165FF] to-[#7B46F6] hover:from-[#A27BFF] hover:to-[#8E5AFF] text-white text-xs font-semibold shadow-[0_0_15px_rgba(145,101,255,0.35)] transition-all shrink-0"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] hover:from-[#FF6FA6] hover:to-[#FFC9AC] text-white text-xs font-semibold shadow-[0_0_15px_rgba(255,77,141,0.35)] transition-all shrink-0"
                     >
                         <PlayIcon className="w-3.5 h-3.5 fill-current" />
                         <span>Play Season</span>
@@ -511,7 +511,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
                 {/* Search / Jump Input */}
                 <div className="relative flex-1 max-w-sm">
-                    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#929BB0] pointer-events-none">
+                    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A8A2C0] pointer-events-none">
                         <Search className="w-3.5 h-3.5" />
                     </div>
                     <input
@@ -522,13 +522,13 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                             setCurrentPage(1)
                         }}
                         placeholder="Search title or enter # (e.g. 142)..."
-                        className="w-full bg-[#101522] text-xs text-[#F7F7FC] placeholder-[#929BB0]/70 rounded-xl pl-9 pr-3 py-2 border border-white/[0.08] focus:outline-none focus:border-[#9165FF]/60 focus:ring-1 focus:ring-[#9165FF]/50 transition-all shadow-inner"
+                        className="w-full bg-[#191528] text-xs text-[#FAF8FF] placeholder-[#A8A2C0]/70 rounded-xl pl-9 pr-3 py-2 border border-white/[0.08] focus:outline-none focus:border-[#FF4D8D]/60 focus:ring-1 focus:ring-[#FF4D8D]/50 transition-all shadow-inner"
                     />
                     {searchQuery && (
                         <button
                             type="button"
                             onClick={() => setSearchQuery("")}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#929BB0] hover:text-white px-1 py-0.5 rounded"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[#A8A2C0] hover:text-white px-1 py-0.5 rounded"
                         >
                             Clear
                         </button>
@@ -548,8 +548,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                     className={cn(
                                         "flex-none px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all whitespace-nowrap",
                                         isCurrent
-                                            ? "bg-[#9165FF]/20 text-[#B69AFF] border border-[#9165FF]/40 shadow-[0_0_8px_rgba(145,101,255,0.25)]"
-                                            : "bg-[#101522] border border-white/[0.06] text-[#929BB0] hover:text-[#F7F7FC] hover:bg-[#171C2C]",
+                                            ? "bg-[#FF4D8D]/20 text-[#FFB088] border border-[#FF4D8D]/40 shadow-[0_0_8px_rgba(255,77,141,0.25)]"
+                                            : "bg-[#191528] border border-white/[0.06] text-[#A8A2C0] hover:text-[#FAF8FF] hover:bg-[#211C35]",
                                     )}
                                 >
                                     {range.label}
@@ -567,7 +567,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                     {Array.from({ length: 6 }).map((_, i) => (
                         <div
                             key={i}
-                            className="flex gap-4 p-3.5 rounded-2xl bg-[#101522] border border-white/[0.06] animate-pulse"
+                            className="flex gap-4 p-3.5 rounded-2xl bg-[#191528] border border-white/[0.06] animate-pulse"
                         >
                             <div className="w-36 sm:w-44 h-22 rounded-xl bg-white/[0.05] shrink-0" />
                             <div className="flex-1 space-y-2 py-1">
@@ -591,10 +591,10 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                     <Link
                                         key={episode.id}
                                         href={`/watch?id=${tvId}&type=tv&season=${activeSeason}&episode=${episode.episode_number}`}
-                                        className="group flex flex-col sm:flex-row gap-4 p-3 sm:p-3.5 rounded-2xl bg-[#101522] border border-white/[0.08] hover:border-[#9165FF]/50 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.5)] hover:shadow-[0_8px_25px_rgba(145,101,255,0.18)] hover:-translate-y-0.5 transition-all duration-300"
+                                        className="group flex flex-col sm:flex-row gap-4 p-3 sm:p-3.5 rounded-2xl bg-[#191528] border border-white/[0.08] hover:border-[#FF4D8D]/50 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.5)] hover:shadow-[0_8px_25px_rgba(255,77,141,0.18)] hover:-translate-y-0.5 transition-all duration-300"
                                     >
                                         {/* Still Thumbnail with Streamly Logo Fallback */}
-                                        <div className="relative w-full sm:w-48 h-28 sm:h-26 flex-none rounded-xl overflow-hidden bg-[#171C2C] border border-white/[0.06]">
+                                        <div className="relative w-full sm:w-48 h-28 sm:h-26 flex-none rounded-xl overflow-hidden bg-[#211C35] border border-white/[0.06]">
                                             <SafeImage
                                                 src={
                                                     episode.still_path
@@ -609,13 +609,13 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                             />
 
                                             {/* Centered Play Button */}
-                                            <div className="absolute inset-0 m-auto w-9 h-9 rounded-full bg-[#9165FF] text-white flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 shadow-[0_0_15px_rgba(145,101,255,0.7)]">
+                                            <div className="absolute inset-0 m-auto w-9 h-9 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 shadow-[0_0_15px_rgba(255,77,141,0.7)]">
                                                 <PlayIcon className="w-3.5 h-3.5 ml-0.5 fill-current" />
                                             </div>
 
                                             {/* Watched State Indicator */}
                                             {isWatched && (
-                                                <div className="absolute top-2 left-2 flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/90 text-white text-[10px] font-bold backdrop-blur-md">
+                                                <div className="absolute top-2 left-2 flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#FF4D8D]/90 text-white text-[10px] font-bold backdrop-blur-md">
                                                     <Check className="w-3 h-3" />
                                                     <span>Watched</span>
                                                 </div>
@@ -632,19 +632,19 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                         {/* Episode Info */}
                                         <div className="flex-1 min-w-0 space-y-1.5 py-0.5">
                                             <div className="flex items-center gap-2 flex-wrap text-[11px]">
-                                                <span className="font-bold tracking-wider text-[#B69AFF] uppercase px-2 py-0.5 rounded-md bg-[#9165FF]/15 border border-[#9165FF]/20">
+                                                <span className="font-bold tracking-wider text-[#FFB088] uppercase px-2 py-0.5 rounded-md bg-[#FF4D8D]/15 border border-[#FF4D8D]/20">
                                                     Episode {episode.episode_number}
                                                 </span>
 
                                                 {episode.vote_average > 0 && (
-                                                    <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
-                                                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                                    <span className="inline-flex items-center gap-1 font-semibold text-[#FDE047]">
+                                                        <Star className="w-3 h-3 fill-[#FDE047] text-[#FDE047]" />
                                                         {episode.vote_average.toFixed(1)}
                                                     </span>
                                                 )}
 
                                                 {episode.air_date && (
-                                                    <span className="inline-flex items-center gap-1 text-[#929BB0]">
+                                                    <span className="inline-flex items-center gap-1 text-[#A8A2C0]">
                                                         <Calendar className="w-3 h-3" />
                                                         {new Date(episode.air_date).toLocaleDateString("en-US", {
                                                             month: "short",
@@ -655,11 +655,11 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                                 )}
                                             </div>
 
-                                            <h3 className="text-sm sm:text-base font-bold text-[#F7F7FC] truncate group-hover:text-[#B69AFF] transition-colors">
+                                            <h3 className="text-sm sm:text-base font-bold text-[#FAF8FF] truncate group-hover:text-[#FFB088] transition-colors">
                                                 {episode.name}
                                             </h3>
 
-                                            <p className="text-xs text-[#929BB0] line-clamp-2 leading-relaxed">
+                                            <p className="text-xs text-[#A8A2C0] line-clamp-2 leading-relaxed">
                                                 {episode.overview || "No synopsis available for this episode."}
                                             </p>
                                         </div>
@@ -679,18 +679,18 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                         key={episode.id}
                                         href={`/watch?id=${tvId}&type=tv&season=${activeSeason}&episode=${episode.episode_number}`}
                                         title={`Ep ${episode.episode_number}: ${episode.name}`}
-                                        className="group relative flex flex-col items-center justify-center p-3 rounded-xl bg-[#101522] border border-white/[0.08] hover:border-[#9165FF]/60 hover:bg-[#171C2C] shadow-sm hover:shadow-[0_0_15px_rgba(145,101,255,0.25)] transition-all duration-200"
+                                        className="group relative flex flex-col items-center justify-center p-3 rounded-xl bg-[#191528] border border-white/[0.08] hover:border-[#FF4D8D]/60 hover:bg-[#211C35] shadow-sm hover:shadow-[0_0_15px_rgba(255,77,141,0.25)] transition-all duration-200"
                                     >
-                                        <div className="text-xs sm:text-sm font-bold text-[#F7F7FC] group-hover:text-[#B69AFF] transition-colors">
+                                        <div className="text-xs sm:text-sm font-bold text-[#FAF8FF] group-hover:text-[#FFB088] transition-colors">
                                             Ep {episode.episode_number}
                                         </div>
 
-                                        <div className="text-[10px] text-[#929BB0] truncate max-w-full text-center mt-0.5">
+                                        <div className="text-[10px] text-[#A8A2C0] truncate max-w-full text-center mt-0.5">
                                             {episode.name ? episode.name.slice(0, 14) : `Ep ${episode.episode_number}`}
                                         </div>
 
                                         {isWatched && (
-                                            <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                                            <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#FDE047]" />
                                         )}
                                     </Link>
                                 )
@@ -701,7 +701,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                     {/* Pagination Bar */}
                     {totalPages > 1 && (
                         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
-                            <span className="text-xs text-[#929BB0]">
+                            <span className="text-xs text-[#A8A2C0]">
                                 Page <strong className="text-white">{safeCurrentPage}</strong> of{" "}
                                 <strong className="text-white">{totalPages}</strong> ({filteredEpisodes.length}{" "}
                                 episodes total)
@@ -712,7 +712,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                     type="button"
                                     onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                                     disabled={safeCurrentPage <= 1}
-                                    className="px-3 py-1.5 rounded-xl bg-[#101522] border border-white/[0.08] text-xs font-semibold text-[#F7F7FC] hover:bg-[#171C2C] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1"
+                                    className="px-3 py-1.5 rounded-xl bg-[#191528] border border-white/[0.08] text-xs font-semibold text-[#FAF8FF] hover:bg-[#211C35] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1"
                                 >
                                     <ChevronLeft className="w-3.5 h-3.5" />
                                     <span>Previous</span>
@@ -736,8 +736,8 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                                 className={cn(
                                                     "w-8 h-8 rounded-xl text-xs font-semibold transition-all",
                                                     isActive
-                                                        ? "bg-[#9165FF] text-white shadow-[0_0_10px_rgba(145,101,255,0.4)]"
-                                                        : "bg-[#101522] text-[#929BB0] hover:text-white hover:bg-[#171C2C] border border-white/[0.06]",
+                                                        ? "bg-[#FF4D8D] text-white shadow-[0_0_10px_rgba(255,77,141,0.4)]"
+                                                        : "bg-[#191528] text-[#A8A2C0] hover:text-white hover:bg-[#211C35] border border-white/[0.06]",
                                                 )}
                                             >
                                                 {pageNum}
@@ -750,7 +750,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                                     type="button"
                                     onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
                                     disabled={safeCurrentPage >= totalPages}
-                                    className="px-3 py-1.5 rounded-xl bg-[#101522] border border-white/[0.08] text-xs font-semibold text-[#F7F7FC] hover:bg-[#171C2C] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1"
+                                    className="px-3 py-1.5 rounded-xl bg-[#191528] border border-white/[0.08] text-xs font-semibold text-[#FAF8FF] hover:bg-[#211C35] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1"
                                 >
                                     <span>Next</span>
                                     <ChevronRight className="w-3.5 h-3.5" />
@@ -761,7 +761,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                 </>
             ) : (
                 <div className="glass-card rounded-3xl p-10 text-center space-y-3">
-                    <p className="text-sm font-semibold text-[#F7F7FC]">
+                    <p className="text-sm font-semibold text-[#FAF8FF]">
                         {searchQuery
                             ? `No episodes matched "${searchQuery}".`
                             : "No episodes found for this season."}
@@ -770,7 +770,7 @@ export function SeasonEpisodes({ tvId, seasons, totalSeasonsCount }: SeasonEpiso
                         <button
                             type="button"
                             onClick={() => setSearchQuery("")}
-                            className="text-xs text-[#B69AFF] underline"
+                            className="text-xs text-[#FFB088] underline"
                         >
                             Reset Search
                         </button>

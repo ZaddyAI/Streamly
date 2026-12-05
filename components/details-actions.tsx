@@ -65,11 +65,11 @@ export function DetailsActions({
     }
 
     return (
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-2.5">
             {/* Primary Watch Now Button */}
             <Link
                 href={watchUrl}
-                className="flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#9165FF] to-[#7B46F6] hover:from-[#A27BFF] hover:to-[#8E5AFF] text-white font-semibold text-sm shadow-[0_0_24px_rgba(145,101,255,0.4)] hover:shadow-[0_0_32px_rgba(145,101,255,0.6)] transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] hover:from-[#FF6FA6] hover:to-[#FFC9AC] text-white font-bold text-sm shadow-[0_0_24px_rgba(255,77,141,0.4)] hover:shadow-[0_0_32px_rgba(255,77,141,0.6)] transition-all duration-200"
             >
                 <Play className="w-4 h-4 fill-current" />
                 <span>{watchLabel}</span>
@@ -79,17 +79,17 @@ export function DetailsActions({
             <button
                 type="button"
                 onClick={handleToggle}
-                className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#101522] hover:bg-[#171C2C] text-[#F7F7FC] border border-white/[0.1] hover:border-[#9165FF]/40 text-sm font-medium transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#191528] hover:bg-[#211C35] text-[#FAF8FF] border border-[#FF4D8D]/40 hover:bg-[#FF4D8D]/20 text-sm font-semibold transition-all"
             >
                 {inList ? (
                     <>
-                        <Check className="w-4 h-4 text-[#B69AFF]" />
+                        <Check className="w-4 h-4 text-[#FFB088]" />
                         <span>In My List</span>
                     </>
                 ) : (
                     <>
                         <Plus className="w-4 h-4" />
-                        <span>Add to My List</span>
+                        <span>My List</span>
                     </>
                 )}
             </button>

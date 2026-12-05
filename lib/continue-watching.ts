@@ -181,6 +181,11 @@ export function removeContinueWatchingEntry(type: "movie" | "tv", id: number): v
     persist(next)
 }
 
+export function clearContinueWatching(): void {
+    if (typeof window === "undefined") return
+    persist([])
+}
+
 /** Format remaining watch time, e.g. "1h 10m left" / "32m left" / "Resume". */
 export function formatRemainingTime(currentTime: number, duration: number): string {
     if (!Number.isFinite(duration) || duration <= 0) return "Resume"

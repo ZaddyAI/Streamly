@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
             <div className="flex items-center">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#929BB0] hover:text-[#F7F7FC] transition-colors bg-[#101522] border border-white/[0.08] hover:border-[#9165FF]/40 px-3.5 py-1.5 rounded-xl"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#A8A2C0] hover:text-[#FAF8FF] transition-colors bg-[#191528] border border-white/[0.08] hover:border-[#FF4D8D]/40 px-3.5 py-1.5 rounded-xl"
                 >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back to Home</span>
@@ -21,30 +21,30 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* Header Banner */}
-            <div className="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#171C2C] to-[#101522] border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.7)] overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-44 h-44 bg-[#9165FF]/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#211C35] to-[#191528] border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.7)] overflow-hidden">
+                <div className="absolute -top-16 -right-16 w-44 h-44 bg-[#FF4D8D]/20 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="relative z-10 space-y-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#9165FF]/20 border border-[#9165FF]/40 text-[#B69AFF]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#FF4D8D]/20 border border-[#FF4D8D]/40 text-[#FFB088]">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Privacy & Transparency</span>
                     </span>
 
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#F7F7FC] tracking-tight">
+                    <h1 className="display-title text-3xl sm:text-4xl md:text-5xl text-[#FAF8FF] tracking-tight">
                         Privacy Policy
                     </h1>
 
-                    <p className="text-xs sm:text-sm text-[#929BB0] max-w-2xl leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#A8A2C0] max-w-2xl leading-relaxed">
                         Last Updated: October 2026. At Streamly, your privacy is paramount. We believe in open, unrestricted access to media information without collecting personal identities.
                     </p>
                 </div>
             </div>
 
             {/* Content Cards */}
-            <div className="space-y-6 text-[#929BB0] text-xs sm:text-sm leading-relaxed">
+            <div className="space-y-6 text-[#A8A2C0] text-xs sm:text-sm leading-relaxed">
                 {/* Section 1: No Account / No Authorization */}
-                <section className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         1. Zero Account / No Authorization Required
                     </h2>
                     <p>
@@ -57,8 +57,8 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* Section 2: What We Do NOT Collect */}
-                <section className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         2. Information We Do NOT Collect
                     </h2>
                     <p>
@@ -73,8 +73,8 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* Section 3: Technical Logs & Local Data */}
-                <section className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         3. Technical Logs & Local Client Persistence
                     </h2>
                     <p>
@@ -86,8 +86,8 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* Section 4: Third-Party APIs and External Content */}
-                <section className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         4. Third-Party Integrations & TMDB
                     </h2>
                     <p>
@@ -100,8 +100,8 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* Section 5: Third-Party Embedded Video Hosts & DMCA */}
-                <section id="disclaimer" className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section id="disclaimer" className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         5. Third-Party Media Hosts & DMCA Disclaimer
                     </h2>
                     <p>
@@ -114,8 +114,8 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* Section 6: Children's Privacy */}
-                <section className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         6. Children&apos;s Privacy (COPPA)
                     </h2>
                     <p>
@@ -124,8 +124,8 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* Section 7: Updates to This Policy */}
-                <section className="rounded-2xl p-6 bg-[#101522] border border-white/[0.08] space-y-3">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F7F7FC]">
+                <section className="rounded-2xl p-6 bg-[#191528] border border-white/[0.08] space-y-3">
+                    <h2 className="display-heading text-lg sm:text-xl text-[#FAF8FF] tracking-wide">
                         7. Policy Updates & Cookies Inquiries
                     </h2>
                     <p>
@@ -133,7 +133,7 @@ export default function PrivacyPolicyPage() {
                     </p>
                     <p>
                         For further details regarding local browser storage and cookie choices, please consult our{" "}
-                        <Link href="/cookies-policy" className="text-[#B69AFF] hover:underline font-semibold">
+                        <Link href="/cookies-policy" className="text-[#FFB088] hover:underline font-semibold">
                             Cookies Policy
                         </Link>.
                     </p>

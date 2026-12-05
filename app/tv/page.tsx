@@ -14,19 +14,19 @@ import TVShowLoading from "./loading"
 function TitleMissing({ backHref, backLabel }: { backHref: string; backLabel: string }) {
     return (
         <div className="glass-card rounded-3xl p-10 sm:p-14 text-center space-y-5 max-w-xl mx-auto my-10">
-            <div className="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mx-auto text-[#929BB0]">
+            <div className="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center mx-auto text-[#A8A2C0]">
                 <Tv className="w-7 h-7" />
             </div>
             <div className="space-y-2">
-                <h1 className="text-2xl font-extrabold text-[#F7F7FC]">Series not found</h1>
-                <p className="text-sm text-[#929BB0] leading-relaxed">
+                <h1 className="display-heading text-2xl text-[#FAF8FF] tracking-wide">Series not found</h1>
+                <p className="text-sm text-[#A8A2C0] leading-relaxed">
                     We couldn&apos;t load this series. The link may be broken, or the title is no longer available in
                     the catalogue.
                 </p>
             </div>
             <Link
                 href={backHref}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#9165FF] to-[#7B46F6] text-white font-semibold text-sm shadow-[0_0_24px_rgba(145,101,255,0.4)] transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FFB088] text-white font-semibold text-sm shadow-[0_0_24px_rgba(255,77,141,0.4)] transition-all hover:-translate-y-0.5"
             >
                 <ArrowLeft className="w-4 h-4" />
                 <span>{backLabel}</span>
@@ -104,7 +104,7 @@ function TVShowContent() {
             <div className="flex items-center">
                 <Link
                     href="/tv-shows"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#929BB0] hover:text-[#F7F7FC] transition-colors bg-[#101522] border border-white/[0.08] hover:border-[#9165FF]/40 px-3.5 py-1.5 rounded-xl"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#A8A2C0] hover:text-[#FAF8FF] transition-colors bg-[#191528] border border-white/[0.08] hover:border-[#FF4D8D]/40 px-3.5 py-1.5 rounded-xl"
                 >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back to TV Shows</span>
@@ -122,8 +122,8 @@ function TVShowContent() {
                     priority
                     sizes="100vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#05070D] via-[#05070D]/75 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] via-[#05070D]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#100E1A] via-[#100E1A]/75 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#100E1A] via-[#100E1A]/30 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
             </section>
 
@@ -131,7 +131,7 @@ function TVShowContent() {
             <section className="relative -mt-24 sm:-mt-32 md:-mt-44 z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start">
                 {/* Poster */}
                 <div className="flex-none w-44 sm:w-52 md:w-64 mx-auto md:mx-0">
-                    <div className="relative aspect-[2/3] rounded-2xl overflow-hidden border border-white/[0.1] shadow-[0_15px_35px_rgba(0,0,0,0.8)] bg-[#101522]">
+                    <div className="relative aspect-[2/3] rounded-2xl overflow-hidden border border-white/[0.1] shadow-[0_15px_35px_rgba(0,0,0,0.8)] bg-[#191528]">
                         <SafeImage
                             src={tvShow.poster_path ? getImageUrl(tvShow.poster_path, "w500") : "/placeholder.svg"}
                             fallbackSrc="/placeholder.svg"
@@ -150,31 +150,31 @@ function TVShowContent() {
                         {/* Badges Row */}
                         <div className="flex items-center gap-2.5 flex-wrap">
                             {tvShow.vote_average > 0 && (
-                                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 border border-amber-500/30 text-amber-300">
-                                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-[#FDE047]/15 border border-[#FDE047]/30 text-[#FDE047]">
+                                    <Star className="w-3.5 h-3.5 fill-[#FDE047] text-[#FDE047]" />
                                     <span>{tvShow.vote_average.toFixed(1)} / 10</span>
                                 </span>
                             )}
                             {releaseYear && (
-                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.08] border border-white/[0.08] text-[#F7F7FC]">
+                                <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.08] border border-white/[0.08] text-[#FAF8FF]">
                                     {releaseYear}
                                 </span>
                             )}
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/[0.08] border border-white/[0.08] text-[#B69AFF]">
-                                <Calendar className="w-3.5 h-3.5 text-[#B69AFF]" />
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/[0.08] border border-white/[0.08] text-[#FFB088]">
+                                <Calendar className="w-3.5 h-3.5 text-[#FFB088]" />
                                 <span>{tvShow.number_of_seasons} Seasons</span>
                             </span>
-                            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider bg-[#9165FF]/20 text-[#B69AFF] border border-[#9165FF]/30">
+                            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider bg-[#FF4D8D]/20 text-[#FFB088] border border-[#FF4D8D]/30">
                                 4K ULTRA HD
                             </span>
                         </div>
 
                         {/* Title & Tagline */}
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F7F7FC] tracking-tight leading-tight text-balance">
+                        <h1 className="display-title text-4xl sm:text-5xl md:text-6xl 2xl:text-7xl text-[#FAF8FF] tracking-tight leading-[0.95] text-balance">
                             {tvShow.name}
                         </h1>
                         {tvShow.tagline && (
-                            <p className="text-sm md:text-base text-[#929BB0] italic leading-relaxed">
+                            <p className="text-sm md:text-base text-[#A8A2C0] italic leading-relaxed">
                                 &ldquo;{tvShow.tagline}&rdquo;
                             </p>
                         )}
@@ -186,7 +186,7 @@ function TVShowContent() {
                             {tvShow.genres.map((genre: any) => (
                                 <span
                                     key={genre.id}
-                                    className="px-3 py-1 rounded-xl text-xs font-medium bg-[#101522] border border-white/[0.08] text-[#F7F7FC]"
+                                    className="px-3 py-1 rounded-xl text-xs font-medium bg-[#191528] border border-white/[0.08] text-[#FAF8FF]"
                                 >
                                     {genre.name}
                                 </span>
@@ -195,11 +195,11 @@ function TVShowContent() {
                     )}
 
                     {/* Overview Glass Card */}
-                    <div className="glass-card rounded-2xl p-5 space-y-2">
-                        <h2 className="text-xs font-bold text-[#B69AFF] uppercase tracking-wider">
+                    <div className="glass-card rounded-2xl p-5 space-y-2 max-w-4xl">
+                        <h2 className="badge-mono text-[#FFB088]">
                             Overview
                         </h2>
-                        <p className="text-sm text-[#F7F7FC]/90 leading-relaxed text-pretty">
+                        <p className="text-sm text-[#FAF8FF]/90 leading-relaxed text-pretty">
                             {tvShow.overview || "No overview available for this series."}
                         </p>
                     </div>
@@ -243,7 +243,7 @@ function TVShowContent() {
                             release_date: show.first_air_date,
                         }))}
                         type="tv"
-                        icon={<Tv className="w-5 h-5 text-[#B69AFF]" />}
+                        icon={<Tv className="w-5 h-5 text-[#FFB088]" />}
                     />
                 </div>
             )}

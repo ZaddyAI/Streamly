@@ -38,7 +38,7 @@ export function MovieCard({ movie, type = "movie", priority = false }: MovieCard
     }
 
     return (
-        <div className="group relative block rounded-2xl overflow-hidden bg-[#101522] border border-white/[0.08] hover:border-[#9165FF]/40 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.5)] hover:shadow-[0_8px_30px_rgba(145,101,255,0.15)] transition-all duration-300">
+        <div className="group relative block rounded-2xl overflow-hidden bg-[#191528] border border-white/[0.08] hover:border-[#FF4D8D]/40 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.5)] hover:shadow-[0_8px_30px_rgba(255,77,141,0.15)] transition-all duration-300">
             <Link
                 href={`/${isTV ? "tv" : "movie"}?id=${movie.id}`}
                 className="block relative aspect-[2/3] w-full overflow-hidden"
@@ -55,10 +55,10 @@ export function MovieCard({ movie, type = "movie", priority = false }: MovieCard
                 />
 
                 {/* Dark Vignette Overlay for Crisp Readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] via-[#05070D]/40 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-75" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#100E1A] via-[#100E1A]/40 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-75" />
 
                 {/* Floating Centered Play Button on Hover */}
-                <div className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-[#9165FF] text-white flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-[0_0_20px_rgba(145,101,255,0.7)]">
+                <div className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-[#FF4D8D] text-white flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-[0_0_20px_rgba(255,77,141,0.7)]">
                     <PlayIcon className="w-4 h-4 ml-0.5 fill-current" />
                 </div>
 
@@ -70,8 +70,8 @@ export function MovieCard({ movie, type = "movie", priority = false }: MovieCard
                     className={cn(
                         "absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-all duration-200",
                         inList
-                            ? "bg-[#9165FF] text-white border-[#9165FF] shadow-[0_0_10px_rgba(145,101,255,0.4)] opacity-100"
-                            : "bg-black/50 text-white/80 border-white/10 hover:bg-[#9165FF] hover:text-white opacity-0 group-hover:opacity-100",
+                            ? "bg-[#FF4D8D] text-white border-[#FF4D8D] shadow-[0_0_10px_rgba(255,77,141,0.4)] opacity-100"
+                            : "bg-black/50 text-white/80 border-white/10 hover:bg-[#FF4D8D] hover:text-white opacity-0 group-hover:opacity-100",
                     )}
                 >
                     {inList ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
@@ -80,17 +80,17 @@ export function MovieCard({ movie, type = "movie", priority = false }: MovieCard
                 {/* Bottom Metadata Overlay */}
                 <div className="absolute bottom-0 inset-x-0 p-3 space-y-1 z-10">
                     <div className="flex items-center justify-between gap-1.5 text-[11px]">
-                        <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                        <span className="inline-flex items-center gap-1 badge-mono text-[#FDE047]">
+                            <Star className="w-3 h-3 fill-[#FDE047] text-[#FDE047]" />
                             {movie.vote_average > 0 ? movie.vote_average.toFixed(1) : "—"}
                         </span>
 
-                        <div className="flex items-center gap-1 text-[#929BB0]">
+                        <div className="flex items-center gap-1 badge-mono text-[#A8A2C0]">
                             {year && <span>{year}</span>}
                         </div>
                     </div>
 
-                    <h3 className="text-[13px] font-semibold text-[#F7F7FC] truncate group-hover:text-[#B69AFF] transition-colors leading-tight">
+                    <h3 className="text-[13px] font-semibold text-[#FAF8FF] truncate group-hover:text-[#FFB088] transition-colors leading-tight">
                         {title}
                     </h3>
                 </div>
